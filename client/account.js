@@ -1,7 +1,10 @@
-const lang = localStorage.getItem('lang') === 'ru' ? 'ru' : 'kz';
+const lang = 'kz';
 const T = {
   kz: {
     intro_title: 'Жарысқа қосыл', intro_text: 'Тіркеліп, федерацияның жаңалықтары мен жарыстарын бір кабинеттен қадағала.',
+    role_title: 'Жүйеге кіру жолын таңдаңыз',
+    welcome_title: 'Қош келдіңіз!',
+    welcome_text: 'Velo Portal — велоспорт жаңалықтары мен жарыстары бір жерде.',
     gate_title: 'Кім ретінде кіресіз?', athlete: 'Қатысушы', admin: 'Әкімші', editor: 'Редактор',
     role_athlete_d: 'Жарысқа қатысатын спортшы немесе жаттықтырушы', role_admin_d: 'Сайт мазмұнын басқару',
     change_role: 'Рөлді өзгерту', admin_note: 'Әкімші аккаунтын федерация береді, оған тіркелу жоқ.',
@@ -46,9 +49,9 @@ function show(view) {
   $('gate').hidden = view !== 'gate';
   $('auth').hidden = view !== 'auth';
   $('panel').hidden = view === 'me';
-  $('intro').hidden = view === 'me';
   $('me').hidden = view !== 'me';
   $('logout').hidden = view !== 'me';
+  if (view === 'gate') $('authCard').classList.remove('active');
 }
 
 function field(name, type, label, extra = {}) {
@@ -92,7 +95,7 @@ function renderAuth() {
 }
 
 document.querySelectorAll('[data-role]').forEach((b) => {
-  b.onclick = () => { role = b.dataset.role; mode = 'login'; renderAuth(); show('auth'); };
+  b.onclick = () => { role = b.dataset.role; mode = 'login'; renderAuth(); show('auth'); $('authCard').classList.add('active'); };
 });
 $('back').onclick = () => show('gate');
 

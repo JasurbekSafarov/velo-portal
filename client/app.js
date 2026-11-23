@@ -2,46 +2,38 @@ const API = '/api';
 const DISC = ['road', 'track', 'mtb', 'bmx'];
 const T = {
   kz: {
-    m_fed: 'Федерация', m_news: 'Жаңалықтар', m_leaders: 'Басшылық', m_partners: 'Серіктестер',
+    m_fed: 'Федерация', m_news: 'Жаңалықтар', m_partners: 'Серіктестер',
     m_disc: 'Дисциплина', m_cal: 'Күнтізбе', m_res: 'Нәтижелер', m_login: 'Кіру', m_cabinet: 'Кабинет', band: 'Әр жарыс — жаңа жол',
-    st_comps: 'Жарыс', st_results: 'Нәтиже жазбасы', st_news: 'Жаңалық', st_disc: 'Бағыт',
     cal_next: 'Жақын жарыс', cal_none: 'Бұл күні жарыс жоқ', cal_more: 'Толығырақ', cal_prev: 'Алдыңғы ай', cal_nextm: 'Келесі ай',
     hero1: 'Қазақстан велоспорты бір жерде', hero2: 'Жарысқа дайынсың ба?', open: 'ашу',
     disc_title: 'Велоспорт бағыттары', cal_title: 'Жарыс күнтізбесі', res_title: 'Нәтижелер',
-    news_title: 'Соңғы жаңалықтар', leaders_title: 'Басшылық', partners_title: 'Серіктестер',
+    news_title: 'Соңғы жаңалықтар', partners_title: 'Демеушілер мен серіктестер', partner_role: 'Серіктес',
     partners_text: 'Демеуші болғыңыз келсе, бізге жазыңыз.',
     all: 'Барлығы', road: 'Шоссе', track: 'Трек', mtb: 'МТБ', bmx: 'BMX',
     d_road: 'Асфальт жолдағы ұзақ қашықтық гонкалары.', d_track: 'Жабық велотректегі жылдамдық пен тактика жарысы.',
     d_mtb: 'Тау, тас және тамырлы жолдардағы велоспорт.', d_bmx: 'Кедергілері бар қысқа трассадағы жарыстар мен трюктер.',
-    person: 'Аты-жөні', role_president: 'Президент', role_vp: 'Вице-президент', role_sec: 'Бас хатшы', role_judge: 'Бас төреші',
     choose: 'Жарысты таңдаңыз', place: 'Орын', athlete: 'Спортшы', region: 'Аймақ', time: 'Уақыт', points: 'Ұпай',
     empty_news: 'Жаңалықтар әзірге жоқ.', empty_comp: 'Бұл бағытта жарыс жоқ.',
     empty_res: 'Бұл жарыстың нәтижесі әлі қосылмаған.', error: 'Деректер жүктелмеді. Сервер қосулы ма?',
-    links: 'Сілтемелер', contacts: 'Байланыс', address: 'Мекенжай: Қазақстан, Астана', email: 'Email: info@example.com',
-    footer_copy: 'Портфолио жобасы. Node.js, Express, MongoDB.',
+    links: 'Сілтемелер', contacts: 'Байланыс',
   },
   ru: {
-    m_fed: 'Федерация', m_news: 'Новости', m_leaders: 'Руководство', m_partners: 'Партнёры',
+    m_fed: 'Федерация', m_news: 'Новости', m_partners: 'Партнёры',
     m_disc: 'Дисциплины', m_cal: 'Календарь', m_res: 'Результаты', m_login: 'Войти', m_cabinet: 'Кабинет', band: 'Каждый старт — новая дорога',
-    st_comps: 'Стартов', st_results: 'Записей результатов', st_news: 'Новостей', st_disc: 'Направления',
     cal_next: 'Ближайший старт', cal_none: 'В этот день стартов нет', cal_more: 'Подробнее', cal_prev: 'Предыдущий месяц', cal_nextm: 'Следующий месяц',
     hero1: 'Велоспорт Казахстана в одном месте', hero2: 'Готов к старту?', open: 'открыть',
     disc_title: 'Направления велоспорта', cal_title: 'Календарь стартов', res_title: 'Результаты',
-    news_title: 'Последние новости', leaders_title: 'Руководство', partners_title: 'Партнёры',
+    news_title: 'Последние новости', partners_title: 'Спонсоры и партнёры', partner_role: 'Партнёр',
     partners_text: 'Хотите стать спонсором? Напишите нам.',
     all: 'Все', road: 'Шоссе', track: 'Трек', mtb: 'МТБ', bmx: 'BMX',
     d_road: 'Многодневные и однодневные гонки по асфальту.', d_track: 'Гонки на скорость и тактику на крытом велотреке.',
     d_mtb: 'Велоспорт по горным, каменистым и корневым тропам.', d_bmx: 'Короткие гонки и трюки на трассе с препятствиями.',
-    person: 'Имя Фамилия', role_president: 'Президент', role_vp: 'Вице-президент', role_sec: 'Генеральный секретарь', role_judge: 'Главный судья',
     choose: 'Выберите старт', place: 'Место', athlete: 'Спортсмен', region: 'Регион', time: 'Время', points: 'Очки',
     empty_news: 'Новостей пока нет.', empty_comp: 'В этой дисциплине стартов нет.',
     empty_res: 'Результаты этого старта ещё не добавлены.', error: 'Не удалось загрузить данные. Запущен ли сервер?',
-    links: 'Ссылки', contacts: 'Контакты', address: 'Адрес: Казахстан, Астана', email: 'Email: info@example.com',
-    footer_copy: 'Портфолио-проект. Node.js, Express, MongoDB.',
+    links: 'Ссылки', contacts: 'Контакты',
   },
 };
-const LEADERS = ['role_president', 'role_vp', 'role_sec', 'role_judge'];
-
 const S = { lang: localStorage.getItem('lang') || 'kz', disc: '', news: [], comps: [], results: [], error: false, signed: false, cal: null, sel: '' };
 const $ = (id) => document.getElementById(id);
 const t = (k) => T[S.lang][k];
@@ -167,16 +159,6 @@ function renderNews() {
   });
 }
 
-function renderLeaders() {
-  const box = $('leaderGrid');
-  box.replaceChildren();
-  LEADERS.forEach((k) => {
-    const d = el('div', 'leader');
-    d.append(el('i', null, t(k)[0]), el('h3', null, t('person')), el('p', 'muted', t(k)));
-    box.append(d);
-  });
-}
-
 async function loadResults() {
   const id = $('compSelect').value;
   if (S.error || !id) { S.results = []; return renderResults(); }
@@ -198,7 +180,7 @@ function applyStatic() {
 }
 
 function renderAll() {
-  renderDisc(); renderFilters(); renderComps(); renderSelect(); renderResults(); renderNews(); renderLeaders();
+  renderDisc(); renderFilters(); renderComps(); renderSelect(); renderResults(); renderNews(); renderPartners();
   reveal();
 }
 
@@ -252,7 +234,7 @@ const io = 'IntersectionObserver' in window
   : null;
 function reveal() {
   if (REDUCED || !io) return;
-  document.querySelectorAll('main h2, .row, .card, .disc, .leader, .tile, .logos div, .band p, .stats div, .cal').forEach((n) => {
+  document.querySelectorAll('main h2, .row, .card, .disc, .leader, .logos div, .band p, .cal').forEach((n) => {
     if (n.dataset.r) return;
     n.dataset.r = '1';
     n.style.setProperty('--i', Math.min([...n.parentElement.children].indexOf(n), 6));
@@ -335,31 +317,77 @@ function renderDayPanel() {
   });
 }
 
-// stats: numbers count up when they scroll into view
-const countIO = 'IntersectionObserver' in window
-  ? new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { countUp(e.target); countIO.unobserve(e.target); }
-    }), { threshold: 0.5 })
-  : null;
-function countUp(b) {
-  const to = Number(b.dataset.to), start = performance.now(), dur = 1400;
-  (function tick(now) {
-    const p = Math.min((now - start) / dur, 1);
-    b.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
-    if (p < 1) requestAnimationFrame(tick);
-  })(start);
+// partners: logo cards that slide on their own; dots show the position
+const PARTNERS = [
+  { name: 'Samruk-Kazyna', ig: 'samrukkazyna_official', logo: 'img/partners/samruk-kazyna.png' },
+  { name: 'Allur', ig: 'allur.kz', logo: 'img/partners/allur.png' },
+  { name: 'Sport Qory', ig: 'sportqory', logo: 'img/partners/sport-qory.png' },
+  { name: 'Ulutau Group', ig: 'ulutau.group', logo: 'img/partners/ulutau.png' },
+  { name: 'Tassay', ig: 'tassay.kz', logo: 'img/partners/tassay.png' },
+];
+const P_GAP = 24;
+let pIdx = 0, pTimer;
+function pStep() {
+  const c = $('pTrack').children[0];
+  return c ? c.getBoundingClientRect().width + P_GAP : 1;
 }
-async function startStats() {
-  const results = await api('/results').then((r) => r.length).catch(() => null);
-  const vals = { comps: S.comps.length, results, news: S.news.length, disc: DISC.length };
-  document.querySelectorAll('[data-count]').forEach((b) => {
-    const to = vals[b.dataset.count];
-    if (S.error || to == null) { b.textContent = '–'; return; }
-    b.dataset.to = to;
-    if (REDUCED || !countIO) b.textContent = to;
-    else countIO.observe(b);
+function pMax() {
+  const track = $('pTrack');
+  const visible = Math.max(1, Math.round((track.clientWidth + P_GAP) / pStep()));
+  return Math.max(0, PARTNERS.length - visible);
+}
+function markDot() {
+  const dots = $('pDots'), n = pMax() + 1;
+  if (dots.children.length !== n) {
+    dots.replaceChildren();
+    for (let i = 0; i < n; i++) {
+      const d = el('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', String(i + 1));
+      d.onclick = () => { goPartner(i); autoPartners(); };
+      dots.append(d);
+    }
+  }
+  [...dots.children].forEach((d, i) => d.setAttribute('aria-current', String(i === pIdx)));
+}
+function goPartner(i) {
+  pIdx = Math.min(Math.max(i, 0), pMax());
+  $('pTrack').scrollTo({ left: pIdx * pStep(), behavior: REDUCED ? 'auto' : 'smooth' });
+  markDot();
+}
+function autoPartners() {
+  clearInterval(pTimer);
+  if (REDUCED) return;
+  pTimer = setInterval(() => goPartner(pIdx >= pMax() ? 0 : pIdx + 1), 3500);
+}
+function renderPartners() {
+  const track = $('pTrack');
+  track.replaceChildren();
+  pIdx = 0;
+  PARTNERS.forEach((p) => {
+    const card = el('a', 'pcard');
+    card.href = 'https://instagram.com/' + p.ig;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
+    const tile = el('div', 'plogo');
+    const img = el('img');
+    img.src = p.logo;
+    img.alt = p.name;
+    img.loading = 'lazy';
+    img.onerror = () => img.replaceWith(el('span', 'pname', p.name)); // no logo file yet: show the name
+    tile.append(img);
+    card.append(tile, el('b', null, p.name), el('span', 'muted', t('partner_role')));
+    track.append(card);
   });
+  markDot();
 }
+$('pTrack').addEventListener('scroll', () => {
+  pIdx = Math.min(pMax(), Math.round($('pTrack').scrollLeft / pStep()));
+  markDot();
+}, { passive: true });
+['mouseenter', 'focusin', 'touchstart'].forEach((ev) => $('pTrack').addEventListener(ev, () => clearInterval(pTimer), { passive: true }));
+['mouseleave', 'focusout', 'touchend'].forEach((ev) => $('pTrack').addEventListener(ev, autoPartners, { passive: true }));
+addEventListener('resize', () => { markDot(); goPartner(pIdx); });
 
 // header: "Кіру" becomes "Кабинет" when the visitor is signed in
 async function checkSession() {
@@ -376,7 +404,7 @@ async function checkSession() {
 async function init() {
   applyStatic();
   checkSession();
-  renderDisc(); renderLeaders(); renderFilters();
+  renderDisc(); renderFilters(); renderPartners(); autoPartners();
   try {
     [S.news, S.comps] = await Promise.all([api('/news'), api('/competitions')]);
   } catch {
@@ -388,6 +416,5 @@ async function init() {
   $('compSelect').onchange = loadResults;
   await loadResults();
   reveal();
-  startStats();
 }
 init();

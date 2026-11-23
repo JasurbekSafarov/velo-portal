@@ -1,9 +1,14 @@
-.adm{min-height:100vh;padding-top:120px;background:var(--light)}
-#login{max-width:420px}
+.adm{min-height:100vh;padding-top:120px;background:#f2f4f7}
+#login{max-width:420px;margin:0 auto;padding:32px;border:1px solid rgba(255,255,255,.85);border-radius:24px;background:#fff;box-shadow:0 16px 44px rgba(43,74,90,.12)}
+#login h2{border:0;margin-bottom:20px}
+#panel{padding:28px;border:1px solid rgba(255,255,255,.85);border-radius:24px;background:#fff;box-shadow:0 16px 44px rgba(43,74,90,.08)}
 form label{display:block;margin-bottom:14px;color:var(--text);font-weight:500}
-input,textarea,select{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);background:#fff;color:var(--text);font:inherit}
+input,textarea,select{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid #dde4e7;border-radius:12px;background:#f7f8f9;color:var(--text);font:inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(31,181,201,.12)}
 textarea{min-height:90px;resize:vertical}
-.btn{padding:12px 24px;border:0;background:var(--cyan);color:#fff;font:700 1rem 'Roboto Condensed',sans-serif;text-transform:uppercase;cursor:pointer}
+.btn{padding:12px 24px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:linear-gradient(135deg,#4f46e5,var(--cyan));color:#fff;font:700 1rem 'Roboto Condensed',sans-serif;text-transform:uppercase;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px rgba(31,181,201,.22);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 13px 24px rgba(31,181,201,.28)}
+.btn:active{transform:translateY(0) scale(.96)}
 .btn.ghost{background:none;border:1px solid var(--dark);color:var(--dark)}
 .btn+.btn{margin-left:8px}
 .out{padding:8px 16px;border:1px solid #888;background:none;color:#fff;font:700 1rem 'Roboto Condensed',sans-serif;text-transform:uppercase;cursor:pointer}
