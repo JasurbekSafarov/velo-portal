@@ -16,7 +16,7 @@
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
   <nav id="menu">
     <div class="has-sub"><a href="#news" data-i18n="m_fed"></a>
-      <div class="sub"><a href="#news" data-i18n="m_news"></a><a href="#partners" data-i18n="m_partners"></a></div></div>
+      <div class="sub" id="subFed"><a href="#news" data-i18n="m_news"></a><a href="#partners" data-i18n="m_partners"></a></div></div>
     <div class="has-sub"><a href="#disciplines" data-i18n="m_disc"></a><div class="sub" id="subDisc"></div></div>
     <a href="#calendar" data-i18n="m_cal"></a>
     <a href="#results" data-i18n="m_res"></a>
@@ -48,6 +48,8 @@
   </section>
 
   <section id="news" class="pad light"><h2 data-i18n="news_title"></h2><div class="grid3" id="newsList"></div></section>
+
+  <div id="customSections"></div>
 
   <section id="partners" class="pad light">
     <h2 data-i18n="partners_title"></h2>

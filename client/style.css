@@ -317,3 +317,8 @@ button[type="submit"]{
   .chip,.more,.back,.btn,.lang button,.cal-head button,.out,button[type="submit"]{transition:none}
   .chip::after,.more::after,.back::after,.btn::after,.out::after,button[type="submit"]::after{display:none}
 }
+
+.card p.full{white-space:pre-line}
+.card .thumb[hidden]{display:none}
+.readmore{display:inline;padding:0;border:0;background:none;color:var(--cyan);font:700 .95rem 'Roboto Condensed',sans-serif;text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+.readmore:hover{text-decoration:underline}

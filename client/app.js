@@ -13,7 +13,7 @@ const T = {
     d_road: 'Асфальт жолдағы ұзақ қашықтық гонкалары.', d_track: 'Жабық велотректегі жылдамдық пен тактика жарысы.',
     d_mtb: 'Тау, тас және тамырлы жолдардағы велоспорт.', d_bmx: 'Кедергілері бар қысқа трассадағы жарыстар мен трюктер.',
     choose: 'Жарысты таңдаңыз', place: 'Орын', athlete: 'Спортшы', region: 'Аймақ', time: 'Уақыт', points: 'Ұпай',
-    empty_news: 'Жаңалықтар әзірге жоқ.', empty_comp: 'Бұл бағытта жарыс жоқ.',
+    empty_news: 'Жаңалықтар әзірге жоқ.', read_more: 'Толығырақ', read_less: 'Жасыру', empty_sec: 'Бұл бөлімде әзірге жазба жоқ.', empty_comp: 'Бұл бағытта жарыс жоқ.',
     empty_res: 'Бұл жарыстың нәтижесі әлі қосылмаған.', error: 'Деректер жүктелмеді. Сервер қосулы ма?',
     links: 'Сілтемелер', contacts: 'Байланыс',
   },
@@ -29,12 +29,12 @@ const T = {
     d_road: 'Многодневные и однодневные гонки по асфальту.', d_track: 'Гонки на скорость и тактику на крытом велотреке.',
     d_mtb: 'Велоспорт по горным, каменистым и корневым тропам.', d_bmx: 'Короткие гонки и трюки на трассе с препятствиями.',
     choose: 'Выберите старт', place: 'Место', athlete: 'Спортсмен', region: 'Регион', time: 'Время', points: 'Очки',
-    empty_news: 'Новостей пока нет.', empty_comp: 'В этой дисциплине стартов нет.',
+    empty_news: 'Новостей пока нет.', read_more: 'Подробнее', read_less: 'Свернуть', empty_sec: 'В этом разделе пока нет записей.', empty_comp: 'В этой дисциплине стартов нет.',
     empty_res: 'Результаты этого старта ещё не добавлены.', error: 'Не удалось загрузить данные. Запущен ли сервер?',
     links: 'Ссылки', contacts: 'Контакты',
   },
 };
-const S = { lang: localStorage.getItem('lang') || 'kz', disc: '', news: [], comps: [], results: [], error: false, signed: false, cal: null, sel: '' };
+const S = { lang: localStorage.getItem('lang') || 'kz', disc: '', news: [], sections: [], posts: [], comps: [], results: [], error: false, signed: false, cal: null, sel: '' };
 const $ = (id) => document.getElementById(id);
 const t = (k) => T[S.lang][k];
 const tr = (o) => (o && (o[S.lang] || o.kz)) || '';
@@ -154,8 +154,57 @@ function renderNews() {
     if (n.imageUrl) thumb.style.backgroundImage = 'url("' + n.imageUrl.replace(/"/g, '%22') + '")';
     card.append(thumb, el('h3', null, tr(n.title)), el('time', 'muted', fmt(n.createdAt, { day: 'numeric', month: 'long', year: 'numeric' })));
     const txt = tr(n.body);
-    if (txt) card.append(el('p', null, txt.length > 120 ? txt.slice(0, 120) + '…' : txt));
+    if (txt) {
+      const short = txt.length > 120 ? txt.slice(0, 120) + '…' : txt;
+      const p = el('p');
+      p.append(short);
+      if (txt.length > 120) {
+        // "Толығырақ" sits right after the dots and expands the card in place
+        const b = el('button', 'readmore', t('read_more'));
+        b.type = 'button';
+        b.setAttribute('aria-expanded', 'false');
+        b.onclick = () => {
+          const open = b.getAttribute('aria-expanded') === 'false';
+          b.setAttribute('aria-expanded', String(open));
+          b.textContent = t(open ? 'read_less' : 'read_more');
+          p.replaceChildren(open ? txt : short, ' ', b);
+          p.classList.toggle('full', open);
+        };
+        p.append(' ', b);
+      }
+      card.append(p);
+    }
     box.append(card);
+  });
+}
+
+// custom sections made in the admin panel with the "+" button
+function renderCustom() {
+  const box = $('customSections'), sub = $('subFed');
+  box.replaceChildren();
+  sub.querySelectorAll('.cs').forEach((n) => n.remove());
+  S.sections.forEach((sec, idx) => {
+    const id = 'sec-' + sec._id;
+    const link = el('a', 'cs', tr(sec.name));
+    link.href = '#' + id;
+    sub.append(link);
+    const posts = S.posts.filter((p) => p.section === sec._id);
+    const wrap = el('section', 'pad' + (idx % 2 ? '' : ' light'));
+    wrap.id = id;
+    wrap.append(el('h2', null, tr(sec.name)));
+    const grid = el('div', 'grid3');
+    posts.forEach((n) => {
+      const card = el('article', 'card');
+      const thumb = el('div', 'thumb');
+      if (n.imageUrl) thumb.style.backgroundImage = 'url("' + n.imageUrl.replace(/"/g, '%22') + '")';
+      else thumb.hidden = true;
+      card.append(thumb, el('h3', null, tr(n.title)), el('time', 'muted', fmt(n.createdAt, { day: 'numeric', month: 'long', year: 'numeric' })));
+      const txt = tr(n.body);
+      if (txt) card.append(el('p', 'full', txt));
+      grid.append(card);
+    });
+    wrap.append(posts.length ? grid : el('p', 'note', t('empty_sec')));
+    box.append(wrap);
   });
 }
 
@@ -180,7 +229,7 @@ function applyStatic() {
 }
 
 function renderAll() {
-  renderDisc(); renderFilters(); renderComps(); renderSelect(); renderResults(); renderNews(); renderPartners();
+  renderDisc(); renderFilters(); renderComps(); renderSelect(); renderResults(); renderNews(); renderCustom(); renderPartners();
   reveal();
 }
 
@@ -410,7 +459,10 @@ async function init() {
   } catch {
     S.error = true;
   }
-  renderComps(); renderNews(); renderSelect();
+  try {
+    [S.sections, S.posts] = await Promise.all([api('/sections'), api('/posts')]);
+  } catch { /* custom sections are optional */ }
+  renderComps(); renderNews(); renderCustom(); renderSelect();
   const past = S.comps.filter((c) => new Date(c.date) <= Date.now()).pop();
   if (past) $('compSelect').value = past._id;
   $('compSelect').onchange = loadResults;

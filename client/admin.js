@@ -25,7 +25,12 @@ const RES = {
   },
 };
 
-const A = { tab: 'news', items: [], comps: [], compId: '', edit: null };
+const POST = {
+  path: '/posts', req: ['title.kz'], area: ['body.kz', 'body.ru'],
+  fields: ['title.kz', 'title.ru', 'body.kz', 'body.ru', 'imageUrl'],
+  label: (i) => i.title.kz, sub: (i) => new Date(i.createdAt).toLocaleDateString('kk-KZ'),
+};
+const A = { tab: 'news', items: [], comps: [], sections: [], compId: '', edit: null };
 let token = localStorage.getItem('token');
 const $ = (id) => document.getElementById(id);
 const get = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
@@ -48,17 +53,61 @@ async function req(method, path, body) {
   return data;
 }
 
+// current tab: a built-in resource or a custom section (tab key "sec:<id>")
+function cur() {
+  const s = A.tab.startsWith('sec:') && A.sections.find((x) => 'sec:' + x._id === A.tab);
+  if (s) return { ...POST, name: s.name.kz, section: s._id };
+  if (RES[A.tab]) return RES[A.tab];
+  A.tab = 'news';
+  return RES.news;
+}
+
 function renderTabs() {
   const box = $('tabs');
   box.replaceChildren();
-  Object.entries(RES).forEach(([k, r]) => {
-    const b = el('button', 'chip', r.name);
+  const tabs = [...Object.entries(RES).map(([k, r]) => [k, r.name]), ...A.sections.map((s) => ['sec:' + s._id, s.name.kz])];
+  tabs.forEach(([k, name]) => {
+    const b = el('button', 'chip', name);
     b.type = 'button';
     b.setAttribute('aria-pressed', String(A.tab === k));
-    b.onclick = () => { A.tab = k; A.edit = null; msg(''); refresh(); };
+    b.onclick = () => { A.tab = k; A.edit = null; msg(''); $('secForm').hidden = true; refresh(); };
     box.append(b);
   });
+  const add = el('button', 'chip add', '+');
+  add.type = 'button';
+  add.title = 'Жаңа бөлім қосу';
+  add.setAttribute('aria-label', 'Жаңа бөлім қосу');
+  add.onclick = () => { const f = $('secForm'); f.hidden = !f.hidden; if (!f.hidden) f.elements.kz.focus(); };
+  box.append(add);
 }
+
+$('secCancel').onclick = () => { $('secForm').hidden = true; };
+$('secForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const kz = e.target.elements.kz.value.trim(), ru = e.target.elements.ru.value.trim();
+  if (!kz) return;
+  try {
+    const sec = await req('POST', '/sections', { name: { kz, ru } });
+    e.target.reset();
+    e.target.hidden = true;
+    A.tab = 'sec:' + sec._id;
+    A.edit = null;
+    msg('Бөлім құрылды', true);
+    await refresh();
+  } catch (err) { msg(err.message); }
+};
+$('secDel').onclick = async () => {
+  const r = cur();
+  if (!r.section) return;
+  if (!confirm(`«${r.name}» бөлімін ішіндегі барлық жазбасымен өшіру керек пе?`)) return;
+  try {
+    await req('DELETE', '/sections/' + r.section);
+    A.tab = 'news';
+    A.edit = null;
+    msg('Бөлім өшірілді', true);
+    await refresh();
+  } catch (err) { msg(err.message); }
+};
 
 function fillPick() {
   const sel = $('compPick');
@@ -76,7 +125,7 @@ $('compPick').onchange = (e) => { A.compId = e.target.value; A.edit = null; refr
 function renderList() {
   const box = $('list');
   box.replaceChildren();
-  const r = RES[A.tab];
+  const r = cur();
   if (!A.items.length) return box.append(el('p', 'note', 'Әзірге жазба жоқ.'));
   A.items.forEach((i) => {
     const row = el('div', 'item');
@@ -101,7 +150,7 @@ function renderList() {
 function renderForm() {
   const f = $('form');
   f.replaceChildren();
-  const r = RES[A.tab], it = A.edit;
+  const r = cur(), it = A.edit;
   f.append(el('h3', null, it ? 'Өзгерту' : 'Жаңа жазба'));
   r.fields.forEach((p) => {
     const lab = el('label', null, L[p] + (r.req.includes(p) ? ' *' : ''));
@@ -136,7 +185,7 @@ function renderForm() {
 
 $('form').onsubmit = async (e) => {
   e.preventDefault();
-  const r = RES[A.tab], body = {};
+  const r = cur(), body = {};
   r.fields.forEach((p) => {
     const inp = e.target.elements[p];
     let v = inp.value.trim();
@@ -147,6 +196,7 @@ $('form').onsubmit = async (e) => {
     if (!A.compId) return msg('Алдымен жарыс таңдаңыз');
     body.competition = A.compId;
   }
+  if (r.section) body.section = r.section;
   try {
     await req(A.edit ? 'PUT' : 'POST', r.path + (A.edit ? '/' + A.edit._id : ''), body);
     A.edit = null;
@@ -156,13 +206,18 @@ $('form').onsubmit = async (e) => {
 };
 
 async function refresh() {
+  try {
+    [A.sections, A.comps] = await Promise.all([req('GET', '/sections'), req('GET', '/competitions')]);
+  } catch (e) { return msg(e.message); }
+  const r = cur();
   renderTabs();
   $('pick').hidden = A.tab !== 'results';
+  $('secTools').hidden = !r.section;
+  fillPick();
   try {
-    A.comps = await req('GET', '/competitions');
-    fillPick();
     if (A.tab === 'news') A.items = await req('GET', '/news');
     else if (A.tab === 'competitions') A.items = A.comps;
+    else if (r.section) A.items = await req('GET', '/posts?section=' + r.section);
     else A.items = A.compId ? await req('GET', '/results?competition=' + A.compId) : [];
   } catch (e) { return msg(e.message); }
   renderList();

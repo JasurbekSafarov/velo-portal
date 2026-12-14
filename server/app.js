@@ -18,6 +18,8 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/news', require('./routes/news'));
 app.use('/api/competitions', require('./routes/competitions'));
 app.use('/api/results', require('./routes/results'));
+app.use('/api/sections', require('./routes/sections'));
+app.use('/api/posts', require('./routes/posts'));
 
 app.use(express.static(path.join(__dirname, '..', 'client')));
 

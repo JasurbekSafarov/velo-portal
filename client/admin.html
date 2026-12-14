@@ -25,6 +25,12 @@
   </section>
   <section id="panel" hidden>
     <div class="chips" id="tabs"></div>
+    <form id="secForm" class="secform" hidden>
+      <input name="kz" placeholder="Жаңа бөлім атауы (KZ) *" required maxlength="60">
+      <input name="ru" placeholder="Название раздела (RU)" maxlength="60">
+      <div><button class="btn" type="submit">Бөлім құру</button><button class="btn ghost" type="button" id="secCancel">Бас тарту</button></div>
+    </form>
+    <div id="secTools" hidden><button class="btn ghost" id="secDel" type="button">Бөлімді өшіру</button></div>
     <div id="pick" hidden><label for="compPick">Жарыс</label><select id="compPick"></select></div>
     <p id="msg" role="alert"></p>
     <div class="split"><div id="list"></div><form id="form"></form></div>
